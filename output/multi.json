@@ -5,6 +5,10 @@
       "url": "https://gh-proxy.com/https://raw.githubusercontent.com/oqoto/tvbox-daily/main/output/tvbox-lite.json"
     },
     {
+      "name": "本站·极速版",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/oqoto/tvbox-daily/main/output/tvbox-mini.json"
+    },
+    {
       "name": "本站·全量版",
       "url": "https://gh-proxy.com/https://raw.githubusercontent.com/oqoto/tvbox-daily/main/output/tvbox.json"
     },

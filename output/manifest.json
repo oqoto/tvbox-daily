@@ -1,5 +1,5 @@
 {
-  "generated_at_cst": "2027-01-01 14:22",
+  "generated_at_cst": "2027-01-01 14:41",
   "sources": [
     {
       "id": "qist",
@@ -33,7 +33,7 @@
     "rules": 62
   },
   "multi": {
-    "entries": 5,
+    "entries": 6,
     "repo": "oqoto/tvbox-daily",
     "branch": "main"
   },
@@ -43,8 +43,14 @@
     "parses": 88,
     "rules": 62
   },
+  "mini": {
+    "sites": 100,
+    "lives": 34,
+    "parses": 88,
+    "rules": 62
+  },
   "health": {
     "probed": 983,
-    "passed": 243
+    "passed": 244
   }
 }
