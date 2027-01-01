@@ -1,0 +1,35 @@
+{
+  "lite_max": 180,
+  "note": "sources 按数组顺序作为精简版选取的优先级；urls 依次尝试，第一个成功即使用。",
+  "sources": [
+    {
+      "id": "qist",
+      "name": "qist/tvbox（OK影视/FongMi 适配）",
+      "urls": [
+        "https://raw.githubusercontent.com/qist/tvbox/master/jsm.json",
+        "https://qist.wyfc.qzz.io/jsm.json",
+        "https://cdn.jsdelivr.net/gh/qist/tvbox@master/jsm.json"
+      ],
+      "jar": "https://qist.wyfc.qzz.io/jar/spider.jar;md5;e727792f1b1d3c983e3026ce633b9ad5"
+    },
+    {
+      "id": "subhub",
+      "name": "SakuraByteCore/subHub（站点源聚合）",
+      "urls": [
+        "https://sakurabytecore.github.io/subHub/tvbox.json",
+        "https://cdn.jsdelivr.net/gh/SakuraByteCore/subHub@main/tvbox.json",
+        "https://raw.githubusercontent.com/SakuraByteCore/subHub/main/tvbox.json"
+      ],
+      "jar": null
+    },
+    {
+      "id": "ysc",
+      "name": "Lightconer/tvbox-ysc-config（10 源单仓聚合）",
+      "urls": [
+        "https://raw.githubusercontent.com/Lightconer/tvbox-ysc-config/main/output/%E5%8D%95%E4%BB%93%E8%81%9A%E5%90%88.json",
+        "https://cdn.jsdelivr.net/gh/Lightconer/tvbox-ysc-config@main/output/%E5%8D%95%E4%BB%93%E8%81%9A%E5%90%88.json"
+      ],
+      "jar": null
+    }
+  ]
+}
