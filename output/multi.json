@@ -1,0 +1,24 @@
+{
+  "urls": [
+    {
+      "name": "本站·精简版",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/oqoto/tvbox-daily/main/output/tvbox-lite.json"
+    },
+    {
+      "name": "本站·全量版",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/oqoto/tvbox-daily/main/output/tvbox.json"
+    },
+    {
+      "name": "qist/tvbox（OK影视/FongMi 适配）",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/qist/tvbox/master/jsm.json"
+    },
+    {
+      "name": "SakuraByteCore/subHub（站点源聚合）",
+      "url": "https://sakurabytecore.github.io/subHub/tvbox.json"
+    },
+    {
+      "name": "Lightconer/tvbox-ysc-config（10 源单仓聚合）",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Lightconer/tvbox-ysc-config/main/output/%E5%8D%95%E4%BB%93%E8%81%9A%E5%90%88.json"
+    }
+  ]
+}

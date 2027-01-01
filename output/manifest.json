@@ -1,0 +1,50 @@
+{
+  "generated_at_cst": "2027-01-01 14:22",
+  "sources": [
+    {
+      "id": "qist",
+      "name": "qist/tvbox（OK影视/FongMi 适配）",
+      "url": "https://raw.githubusercontent.com/qist/tvbox/master/jsm.json",
+      "ok": true
+    },
+    {
+      "id": "subhub",
+      "name": "SakuraByteCore/subHub（站点源聚合）",
+      "url": "https://sakurabytecore.github.io/subHub/tvbox.json",
+      "ok": true
+    },
+    {
+      "id": "ysc",
+      "name": "Lightconer/tvbox-ysc-config（10 源单仓聚合）",
+      "url": "https://raw.githubusercontent.com/Lightconer/tvbox-ysc-config/main/output/%E5%8D%95%E4%BB%93%E8%81%9A%E5%90%88.json",
+      "ok": true
+    }
+  ],
+  "per_source_sites": {
+    "qist": 153,
+    "subhub": 206,
+    "ysc": 624
+  },
+  "spider": "https://img2.gelonghui.com/library/2e31d-a1b808f2-ce56-45fc-9747-9dc825f41d63.png;md5;2e31d0d5a96f6af940d1e9f6d926b169",
+  "full": {
+    "sites": 983,
+    "lives": 34,
+    "parses": 88,
+    "rules": 62
+  },
+  "multi": {
+    "entries": 5,
+    "repo": "oqoto/tvbox-daily",
+    "branch": "main"
+  },
+  "lite": {
+    "sites": 180,
+    "lives": 34,
+    "parses": 88,
+    "rules": 62
+  },
+  "health": {
+    "probed": 983,
+    "passed": 243
+  }
+}
