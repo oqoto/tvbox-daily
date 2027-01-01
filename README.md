@@ -2,7 +2,7 @@
 
 TVBox / 影视仓 / OK影视 / FongMi 配置的**每日自动重建**仓库。
 
-每天定时抓取多个公开配置源 → 合并成一个单仓配置 → 逐个探测站点可达性 → 产出**全量版**、**精简版**和**多仓索引**，并把结果自动提交回本仓库，客户端只要记住一个固定地址。
+每天定时抓取多个公开配置源 → 合并成一个单仓配置 → 逐个探测站点可达性 → 产出**全量版**、**精简版**、**极速版**和**多仓索引**，并把结果自动提交回本仓库，客户端只要记住一个固定地址。
 
 ## 产出的三个文件
 
@@ -10,11 +10,15 @@ TVBox / 影视仓 / OK影视 / FongMi 配置的**每日自动重建**仓库。
 |---|---|---|
 | 全量版 | `output/tvbox.json` | 站点最多（近千个），覆盖面广，首启动稍慢 |
 | 精简版 | `output/tvbox-lite.json` | 只保留体检通过的站点（默认 ≤180 个），启动快、失效少 |
-| 多仓索引 | `output/multi.json` | `{"urls":[{"name","url"}]}` 结构，影视仓 V6 / OK影视 当「多仓源」用，可在 App 内切换本站精简版、本站全量版和三个上游源 |
+| 极速版 | `output/tvbox-mini.json` | 只保留体检通过且响应最快的 100 个站点，老盒子 / 低配设备首选 |
+| 多仓索引 | `output/multi.json` | `{"urls":[{"name","url"}]}` 结构，影视仓 V6 / OK影视 当「多仓源」用，可在 App 内切换本站极速版、精简版、全量版和三个上游源 |
 
 ## 客户端地址（本仓库已实测可用）
 
 ```
+# 极速版，老盒子 / 低配设备首选
+https://gh-proxy.com/https://raw.githubusercontent.com/oqoto/tvbox-daily/main/output/tvbox-mini.json
+
 # 精简版，日常推荐
 https://gh-proxy.com/https://raw.githubusercontent.com/oqoto/tvbox-daily/main/output/tvbox-lite.json
 
@@ -37,21 +41,22 @@ https://gh-proxy.com/https://raw.githubusercontent.com/oqoto/tvbox-daily/main/ou
 
 ```
 tvbox-daily/
-├── .github/workflows/build.yml   # 定时任务：每天 05:10（北京时间）构建并提交
-├── sources.json                  # 配置源清单、镜像回退顺序、精简版上限
+├── .github/workflows/build.yml   # 定时任务：每天 05:10 / 17:10（北京时间）构建并提交
+├── sources.json                  # 配置源清单、镜像回退顺序、精简版与极速版上限
 ├── scripts/build.py              # 抓取 + 合并 + 体检 + 输出，仅用标准库
 └── output/
     ├── tvbox.json                # 全量版（自动生成，勿手改）
     ├── tvbox-lite.json           # 精简版（自动生成，勿手改）
+    ├── tvbox-mini.json           # 极速版（自动生成，勿手改）
     ├── multi.json                # 多仓索引（自动生成，勿手改）
     └── manifest.json             # 本次构建报告：各源状态、数量、体检通过率
 ```
 
-## 三个地址怎么用
+## 四个文件怎么用
 
 | 壳子类型 | 填哪个 |
 |---|---|
-| TVBox / 影视仓 / OK影视（单仓） | `tvbox-lite.json`（快）或 `tvbox.json`（全） |
+| TVBox / 影视仓 / OK影视（单仓） | 老设备用 `tvbox-mini.json`，日常用 `tvbox-lite.json`，要最全用 `tvbox.json` |
 | 影视仓 V6 等支持「多仓」的壳子 | `multi.json`，导入后可在 App 内切换不同仓 |
 
 `multi.json` 里的「本站」两项地址由 Actions 在构建时用 `GITHUB_REPOSITORY` / `GITHUB_REF_NAME` 自动拼接，**不用你手动改**；本地手动跑脚本时会写成 `OWNER/REPO` 占位符，属正常现象。
@@ -65,9 +70,9 @@ tvbox-daily/
 
 ## 常用调整
 
-- **改精简版数量**：编辑 `sources.json` 里的 `lite_max`（默认 180）。设成 300 会多覆盖一些源，设成 100 启动更快。
+- **改站点数量**：编辑 `sources.json` 里的 `lite_max`（精简版，默认 180）和 `mini_max`（极速版，默认 100）。调小说启动更快，调大会多覆盖一些源。
 - **换/加配置源**：往 `sources.json` 的 `sources` 数组里加一项，`urls` 是按顺序尝试的镜像列表，第一个成功就用它；`jar` 用于给该源的 csp 站点补 jar。
-- **改构建时间**：编辑 `.github/workflows/build.yml` 里的 `cron`。注意 GitHub 用 UTC，`10 21 * * *` 即北京时间 05:10。
+- **改构建时间**：编辑 `.github/workflows/build.yml` 里的 `cron`。注意 GitHub 用 UTC，`10 21 * * *` 即北京时间 05:10，`10 9 * * *` 即 17:10。
 - **手动跑一次**：仓库页面 → Actions → build-tvbox → Run workflow。
 
 ## 部署状态
@@ -75,8 +80,8 @@ tvbox-daily/
 本仓库已部署并跑通（2027-01-01 验证）：
 
 - 公开仓库，`Actions → General → Workflow permissions` 已设为 **Read and write permissions**；
-- 定时任务 `build-tvbox` 每天北京时间 **05:10** 自动构建并提交；
-- 首次成功运行耗时 32 秒，产物：**全量 983 站 / 精简 180 站**（GitHub 美国节点体检通过 243/983）。
+- 定时任务 `build-tvbox` **每天两次**：北京时间 **05:10** 与 **17:10** 自动构建并提交（失效源中午就能补一轮）；
+- 稳定运行后产物：**全量 983 站 / 精简 180 站 / 极速版 100 站**（GitHub 美国节点体检通过 243/983）。
 
 ## 想搬到自己的账号（可选）
 
