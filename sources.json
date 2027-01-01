@@ -1,6 +1,7 @@
 {
   "lite_max": 180,
-  "note": "sources 按数组顺序作为精简版选取的优先级；urls 依次尝试，第一个成功即使用。",
+  "mini_max": 100,
+  "note": "sources 按数组顺序作为精简版/极速版选取的优先级；urls 依次尝试，第一个成功即使用。lite_max 与 mini_max 分别是两个版本的站点数上限。",
   "sources": [
     {
       "id": "qist",
