@@ -2,8 +2,9 @@ name: build-tvbox
 
 on:
   schedule:
-    # UTC 21:10 = 北京时间 05:10，每天重建一次
+    # UTC 21:10 = 北京时间 05:10；UTC 09:10 = 北京时间 17:10。每天两次，失效源恢复更及时
     - cron: "10 21 * * *"
+    - cron: "10 9 * * *"
   workflow_dispatch:
   push:
     branches: [main]
