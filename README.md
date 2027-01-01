@@ -2,7 +2,7 @@
 
 TVBox / 影视仓 / OK影视 / FongMi 配置的**每日自动重建**仓库。
 
-每天定时抓取多个公开配置源 → 合并成一个单仓配置 → 逐个探测站点可达性 → 产出**全量版**和**精简版**两个 JSON，并把结果自动提交回本仓库，客户端只要记住一个固定地址。
+每天定时抓取多个公开配置源 → 合并成一个单仓配置 → 逐个探测站点可达性 → 产出**全量版**、**精简版**和**多仓索引**，并把结果自动提交回本仓库，客户端只要记住一个固定地址。
 
 ## 产出的两个地址
 
@@ -12,16 +12,26 @@ TVBox / 影视仓 / OK影视 / FongMi 配置的**每日自动重建**仓库。
 | 精简版 | `output/tvbox-lite.json` | 只保留体检通过的站点（默认 ≤180 个），启动快、失效少 |
 | 多仓索引 | `output/multi.json` | `{"urls":[{"name","url"}]}` 结构，影视仓 V6 / OK影视 当「多仓源」用，可在 App 内切换本站精简版、本站全量版和三个上游源 |
 
-部署到自己的仓库 `你的账号/tvbox-daily` 后，客户端里填：
+## 客户端地址（本仓库已实测可用）
 
 ```
-https://gh-proxy.com/https://raw.githubusercontent.com/你的账号/tvbox-daily/main/output/tvbox-lite.json
+# 精简版，日常推荐
+https://gh-proxy.com/https://raw.githubusercontent.com/oqoto/tvbox-daily/main/output/tvbox-lite.json
+
+# 全量版
+https://gh-proxy.com/https://raw.githubusercontent.com/oqoto/tvbox-daily/main/output/tvbox.json
+
+# 多仓索引（影视仓 V6 / OK影视）
+https://gh-proxy.com/https://raw.githubusercontent.com/oqoto/tvbox-daily/main/output/multi.json
 ```
 
-国内直接访问 `raw.githubusercontent.com` 经常不通，所以推荐带加速前缀。除 `gh-proxy.com` 外还可用：
+国内直连 `raw.githubusercontent.com` 经常不通，所以默认带 `gh-proxy.com` 前缀。备选写法：
 
-- `https://ghproxy.net/` + 原地址
-- `https://cdn.jsdelivr.net/gh/你的账号/tvbox-daily@main/output/tvbox-lite.json`（jsDelivr，去掉 raw 前缀）
+- `https://raw.githubusercontent.com/oqoto/tvbox-daily/main/output/tvbox-lite.json`（直连，能通时最快）
+- `https://ghproxy.net/` + 上面的原地址（实测时通时不通，仅作备用）
+- `https://cdn.jsdelivr.net/gh/oqoto/tvbox-daily@main/output/tvbox-lite.json`（jsDelivr，视网络而定）
+
+如果你把仓库 fork 或迁移到别的账号，把地址里的 `oqoto` 换成新账号即可。
 
 ## 仓库结构
 
@@ -60,15 +70,21 @@ tvbox-daily/
 - **改构建时间**：编辑 `.github/workflows/build.yml` 里的 `cron`。注意 GitHub 用 UTC，`10 21 * * *` 即北京时间 05:10。
 - **手动跑一次**：仓库页面 → Actions → build-tvbox → Run workflow。
 
-## 部署步骤
+## 部署状态
 
-1. 在 GitHub 新建一个公开仓库，例如 `tvbox-daily`（**必须公开**，私有仓库的 raw 地址客户端取不到）。
-2. 把本目录下的 `.github/`、`scripts/`、`sources.json` 上传到仓库根目录。网页上传不支持隐藏目录，可用以下任一方式：
-   - 网页 → Add file → Create new file，文件名直接填 `.github/workflows/build.yml`，粘贴内容；
-   - 或本地 `git clone` 后用命令行推送（保留 `.github` 目录结构）。
-3. 仓库 → Settings → Actions → General → Workflow permissions 选 **Read and write permissions**，否则定时任务提交不了结果。
-4. 仓库 → Actions 里启用 workflow，点一次 Run workflow 验证。
-5. 等第一次构建完成、`output/` 下出现文件后，把上面的地址填进客户端。
+本仓库已部署并跑通（2027-01-01 验证）：
+
+- 公开仓库，`Actions → General → Workflow permissions` 已设为 **Read and write permissions**；
+- 定时任务 `build-tvbox` 每天北京时间 **05:10** 自动构建并提交；
+- 首次成功运行耗时 32 秒，产物：**全量 983 站 / 精简 180 站**（GitHub 美国节点体检通过 243/983）。
+
+## 想搬到自己的账号（可选）
+
+1. 直接 Fork 本仓库即可；也可以新建一个**公开**仓库（私有仓库的 raw 地址客户端取不到）。
+2. 上传 `.github/`、`scripts/`、`sources.json`。网页上传不支持隐藏目录，可用 Add file → Create new file，文件名直接填 `.github/workflows/build.yml` 粘贴内容；或本地 `git clone` 后命令行推送。
+3. Settings → Actions → General → Workflow permissions 选 **Read and write permissions**，否则定时任务提交不了结果。
+4. Actions → build-tvbox → Run workflow 跑一次验证。
+5. 把上面客户端地址里的 `oqoto` 换成你的账号。
 
 ## 已知限制
 
