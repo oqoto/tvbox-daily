@@ -279,6 +279,7 @@ def write_multi(path, manifest_sources, repo, branch):
     base = f"https://raw.githubusercontent.com/{repo}/{branch}/output/"
     urls = [
         {"name": "本站·精简版", "url": domestic(base + "tvbox-lite.json")},
+        {"name": "本站·极速版", "url": domestic(base + "tvbox-mini.json")},
         {"name": "本站·全量版", "url": domestic(base + "tvbox.json")},
     ]
     for item in manifest_sources:
@@ -334,12 +335,18 @@ def main():
     lite = build_lite(merged, health, lite_max, source_rank)
     log(f"  精简版保留 {len(lite['sites'])} 个站点")
 
+    mini_max = int(conf.get("mini_max", 100))
+    mini = build_lite(merged, health, mini_max, source_rank)
+    mini["warningText"] = "本配置为极速版：只保留体检通过且响应最快的站点，仅供学习研究，请于 24 小时内删除。"
+    log(f"  极速版保留 {len(mini['sites'])} 个站点")
+
     full_out = strip_internal(merged)
     stamp = datetime.now(CST).strftime("%Y-%m-%d %H:%M")
 
     for path, cfg in (
         (os.path.join(OUT_DIR, "tvbox.json"), full_out),
         (os.path.join(OUT_DIR, "tvbox-lite.json"), lite),
+        (os.path.join(OUT_DIR, "tvbox-mini.json"), mini),
     ):
         with open(path, "w", encoding="utf-8", newline="\n") as fh:
             json.dump(cfg, fh, ensure_ascii=False, separators=(",", ":"))
@@ -368,6 +375,12 @@ def main():
             "lives": len(lite["lives"]),
             "parses": len(lite["parses"]),
             "rules": len(lite["rules"]),
+        },
+        "mini": {
+            "sites": len(mini["sites"]),
+            "lives": len(mini["lives"]),
+            "parses": len(mini["parses"]),
+            "rules": len(mini["rules"]),
         },
         "health": {"probed": len(health), "passed": ok_count},
     }
