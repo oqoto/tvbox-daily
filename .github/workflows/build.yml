@@ -26,6 +26,9 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          # 需要完整历史才能 rebase
+          fetch-depth: 0
 
       - name: Setup Python
         uses: actions/setup-python@v5
@@ -41,11 +44,21 @@ jobs:
           git config user.email "tvbox-bot@users.noreply.github.com"
           git add output
           if git diff --cached --quiet; then
-            echo "no changes"
-          else
-            git commit -m "chore: rebuild $(date -u +%Y-%m-%dT%H:%MZ)"
-            git push
+            echo "no changes, nothing to commit"
+            exit 0
           fi
+          git commit -m "chore: rebuild $(date -u +%Y-%m-%dT%H:%MZ)"
+          # 并发提交时远端可能已更新，rebase 后重试推送
+          for i in 1 2 3; do
+            if git pull --rebase --autostash origin main && git push origin HEAD:main; then
+              echo "pushed on attempt $i"
+              exit 0
+            fi
+            echo "push attempt $i failed, retrying..."
+            sleep 5
+          done
+          echo "push failed after 3 attempts"
+          exit 1
 
       - name: Show manifest
         run: cat output/manifest.json
